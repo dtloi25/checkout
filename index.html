@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Đồ Thừa Quán Ăn — Bảng Chọn Khu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+            <path d="M7 2v20" />
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Quản Lý Đồ Thừa</h1>
+          <p class="brand-subtitle">Ghi nhận &amp; thống kê số lượng đồ thừa theo bàn</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="meta-pill" id="currentDatePill">
+          <span class="meta-dot"></span>
+          <span id="currentDateText">Hôm nay</span>
+        </div>
+        <div class="meta-pill meta-pill--total">
+          <strong id="totalTablesCount">27</strong>&nbsp;bàn
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Section 1: Bảng chọn khu -->
+      <section class="section" aria-labelledby="zoneSectionTitle">
+        <div class="section-header">
+          <div>
+            <span class="step-badge">Bước 1</span>
+            <h2 class="section-title" id="zoneSectionTitle">Bảng chọn khu</h2>
+            <p class="section-desc">Chọn khu vực bạn muốn kiểm tra hoặc nhập số lượng đồ thừa.</p>
+          </div>
+          <button type="button" class="btn-ghost" id="showAllZonesBtn" aria-pressed="false">
+            Xem tất cả khu (27 bàn)
+          </button>
+        </div>
+
+        <div class="zone-grid" id="zoneGrid" role="radiogroup" aria-label="Danh sách khu vực">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- Section 2: Danh sách bàn trong khu đã chọn -->
+      <section class="section table-section" aria-labelledby="tableSectionTitle">
+        <div class="table-section-header">
+          <div class="table-section-heading">
+            <h2 class="section-title" id="tableSectionTitle">Danh sách bàn — Khu A</h2>
+            <span class="count-chip" id="visibleTableCount">14 bàn</span>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="tableSearchInput"
+              class="search-input"
+              placeholder="Tìm nhanh bàn (VD: A5, B3, VIP2)..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="table-groups" id="tableGroups">
+          <!-- Rendered by app.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Action Bar when a table is selected -->
+    <div class="selection-bar" id="selectionBar" aria-live="polite" hidden>
+      <div class="selection-bar-inner">
+        <div class="selection-info">
+          <span class="selection-zone-tag" id="selectedZoneTag">Khu A</span>
+          <div>
+            <div class="selection-table-name" id="selectedTableName">Bàn A1</div>
+            <div class="selection-hint">Sẵn sàng nhập số lượng đồ thừa cho bàn này</div>
+          </div>
+        </div>
+        <div class="selection-actions">
+          <button type="button" class="btn-secondary" id="clearSelectionBtn">Bỏ chọn</button>
+          <button type="button" class="btn-primary" id="proceedBtn">
+            Nhập đồ đã dùng
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Bảng nhập đồ đã sử dụng -->
+    <div class="modal-backdrop" id="itemModalBackdrop" hidden>
+      <div
+        class="modal-panel"
+        id="itemModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTableTitle"
+      >
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span class="modal-zone-pill" id="modalZonePill">Khu A</span>
+            <div>
+              <h2 class="modal-title" id="modalTableTitle">Bàn A1</h2>
+              <p class="modal-subtitle">Chọn loại đồ bên trái rồi bấm số lượng đã sử dụng</p>
+            </div>
+          </div>
+          <button type="button" class="icon-close-btn" id="closeModalBtn" aria-label="Đóng bảng nhập đồ">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Cột 1: Chọn loại đồ -->
+          <div class="item-picker-col">
+            <div class="panel-label-row">
+              <span class="panel-label">1. Chọn loại đồ</span>
+              <button type="button" class="btn-link" id="toggleAddItemBtn">+ Thêm loại đồ</button>
+            </div>
+
+            <form class="add-item-form" id="addItemForm" hidden>
+              <input
+                type="text"
+                id="newItemNameInput"
+                class="add-item-input"
+                placeholder="VD: Bia, Nước ngọt, Đá..."
+                maxlength="30"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-add-confirm">Thêm</button>
+            </form>
+
+            <div class="item-list" id="itemList" role="radiogroup" aria-label="Loại đồ trên bàn">
+              <!-- Rendered by app.js -->
+            </div>
+          </div>
+
+          <!-- Cột 2: Bảng bấm số lượng -->
+          <div class="qty-pad-col">
+            <div class="panel-label-row">
+              <span class="panel-label">2. Bấm số lượng đã sử dụng</span>
+              <span class="active-item-badge" id="activeItemBadge">Đang chọn: Khăn giấy</span>
+            </div>
+
+            <div class="qty-current-bar">
+              <button type="button" class="stepper-btn" id="qtyDecreaseBtn" aria-label="Giảm 1">−</button>
+              <div class="qty-display">
+                <span class="qty-display-value" id="qtyDisplayValue">0</span>
+                <span class="qty-display-unit" id="qtyDisplayUnit">gói</span>
+              </div>
+              <button type="button" class="stepper-btn" id="qtyIncreaseBtn" aria-label="Tăng 1">+</button>
+            </div>
+
+            <div class="numpad-grid" id="numpadGrid" aria-label="Bảng chọn nhanh số lượng">
+              <!-- 0..10 + +5 rendered by app.js -->
+            </div>
+
+            <div class="qty-quick-actions">
+              <button type="button" class="btn-quick-add" data-delta="1">+1</button>
+              <button type="button" class="btn-quick-add" data-delta="2">+2</button>
+              <button type="button" class="btn-quick-add" data-delta="5">+5</button>
+              <button type="button" class="btn-quick-reset" id="resetItemQtyBtn">Đặt về 0</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-summary" id="modalSummary">
+            Chưa chọn số lượng nào
+          </div>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn-ghost" id="resetTableBtn">Xóa hết bàn này</button>
+            <button type="button" class="btn-save" id="saveTableBtn">Lưu số lượng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightweight Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
